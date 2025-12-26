@@ -1,0 +1,663 @@
+@charset "utf-8";
+
+
+body {
+    font-family: 'Noto Sans JP','serif';
+    background-color: hsl(0, 0%, 100%);
+    color: #333333; 
+    padding-top: 60px; 
+    max-width: 100%;
+}
+body, h1 { 
+    margin: 0; 
+    padding: 0;
+}
+
+.logo {
+  width: 200px;  
+  height: auto;
+  display: block;
+  margin: 12px;
+}
+
+/* メニューを画面上部に固定表示しています */
+.gMenu {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 100%;
+  z-index: 99;
+}
+/* メニューアイコンを画面右上に固定しています */
+.gMenu .menu-icon {
+  cursor: pointer;
+  position: absolute;
+  right: 10px;
+  top: 15px;
+  padding-top: 5px;
+  height: 12px;
+}
+/* メニューアイコン（三本線）の真ん中の線です */
+.gMenu .menu-icon .navicon {
+  background: #ffc107; /* 色は自由に変更可能です */
+  display: block;
+  height: 2px; /* 太さ */
+  width: 31px; /* 長さ */
+  position: relative;
+  transition: background .4s ease-out; /* 形が変わる時のアニメーション */
+}
+/* メニューアイコン（三本線）の上と下の線を疑似要素で追加 */
+.gMenu .menu-icon .navicon::before,
+.gMenu .menu-icon .navicon::after {
+  background: #ffc107; /* 色は自由に変更可能です */
+  content: '';
+  display: block;
+  height: 100%;
+  position: absolute;
+  transition: all .4s ease-out; /* 形が変わる時のアニメーション */
+  width: 100%;
+}
+.gMenu .menu-icon .navicon::before {top: 10px;} /* 位置を上にずらしています */
+.gMenu .menu-icon .navicon::after {top: -10px;} /* 位置を下にずらしています */
+/* 表示されるメニューです */
+.gMenu .menu {
+  background-color: rgba(255,255,255,0.9);
+  overflow: hidden;
+  max-height: 0; /* ★最初は高さを0にして非表示状態に */
+  transition: max-height .6s; /* 表示されるときのアニメーション */
+  text-align: center;
+  width: 100%;
+  height: 532px;
+}
+/* メニュー部分のデザインです */
+.gMenu .menu li:first-of-type {
+  padding-top: 50px;
+}
+.gMenu .menu li a {
+  display: block;
+  padding: 30px 20px;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+.gMenu .menu li a:hover {
+  background-color: #f4f4f4;
+}
+/* チェックボックスは常に非表示です */
+.gMenu .menu-btn {
+  display: none;
+}
+/* ▼▼▼以下はチェックボックスがONの時の状態です▼▼▼ */
+.gMenu .menu-btn:checked ~ .menu {
+  max-height: 532px; /* ★チェックボックスがオンの時高さを338pxにして表示させます */
+  transition: max-height .6s;
+}
+/* メニューボタンの中央の線を非表示に */
+.gMenu .menu-btn:checked ~ .menu-icon .navicon {background: transparent;}
+
+/* メニューボタンの上下の線を45度傾けて✕印を作ります */
+.gMenu .menu-btn:checked ~ .menu-icon .navicon::before {transform: rotate(-45deg);top: 0;}
+.gMenu .menu-btn:checked ~ .menu-icon .navicon::after {transform: rotate(45deg);top: 0;}
+
+.gMenu .menu-icon .navicon,
+.gMenu .menu-icon .navicon::before,
+.gMenu .menu-icon .navicon::after {
+    background-color: #b71b26;
+}
+
+.gMenu .menu a {
+  font-family: 'Noto Serif JP','游明朝',serif;
+}
+
+.gMenu .menu li a:hover {
+  background-color: #223E69; 
+  color: #ffffff;        
+}
+
+header div img {
+  width: 100%;   
+  height: auto;
+  display: block;
+}
+
+.heroPc {
+  display: none;
+}
+
+.title {
+    font-family: 'Noto Serif JP','游明朝', serif;
+    font-size: 28px;
+    font-weight: bold;
+    text-align: center;
+    margin: 66px auto 8px;
+    padding-top: 16px;
+    color: #333333;
+}
+
+.subTitle {
+    font-family: 'Noto Serif JP','游明朝',serif;
+    font-size: 12px;
+    text-align: center;
+    margin-bottom: 24px;
+    color: #223E69;
+    position: relative;
+}
+.subTitle::before,
+.subTitle::after {
+    content: "";
+    display: inline-block;
+    background: #223E69;
+    width: 60px;
+    height: 1px;
+    vertical-align: middle;
+    margin: 0 10px;
+}
+
+#smile {
+    font-size: 20px;
+    font-weight:bold;
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.description {
+    font-size: 14px;
+    line-height: 28px;
+    margin: 0 12px;
+    letter-spacing: 2px;
+
+}
+
+.serviceImg {
+    text-align: center;
+}
+
+.serviceCont {
+    font-family: 'Noto Serif JP','游明朝', serif;
+    font-size: 20px;
+    text-align: center;
+    margin: 8px 0;
+}
+
+.more {
+    font-size: 14px;
+    left: 296px;
+    margin: 8px 12px 48px 308px;
+}
+
+.more:hover {
+  color: #727070;
+}
+
+.more::after {
+    content: url(../images/arrow.png);
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+#flowArea {
+    background-color: #eceff5;
+    height: 476px;
+    width: 100%;              
+
+
+}
+#flowArea .subTitle {
+ color: #B71B26;
+}
+#flowArea .subTitle::before,
+#flowArea .subTitle::after {
+  background-color: #B71B26;
+}
+
+.flowList {
+  display: block;              /* ブロックにして幅を指定できるように */
+  width: 300px;               
+  height: 32px;              
+  line-height: 32px;         
+  background-color: #333333;  
+  color: #ffffff;             
+  text-align: center;          
+  border-radius: 16px;        
+  margin: 8px auto;            
+}
+
+
+.triangle { 
+  display: block;
+  margin: 8px auto;
+}
+.trianglePc {
+  display: none;
+}
+
+.qIcon {
+  display: flex;
+  background-color: #333333;
+  color: #ffffff;
+  font-family: Noto Serif JP;
+  width: 36px;
+  height: 36px;
+  justify-content: center;    
+  align-items: center;    
+  font-size: 21px;
+  border-radius: 50%;
+  margin-right: 8px;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+
+.aIcon {
+  display: flex;
+  background-color: #B71B26;
+  color: #ffffff;
+  font-family: Noto Serif JP;
+  width: 36px;
+  height: 36px;
+  justify-content: center;    
+  align-items: center;    
+  font-size: 21px;
+  border-radius: 50%;
+  margin-right: 8px;
+  flex-shrink: 0;
+  margin: 0 12px;
+}
+
+
+
+.qa {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 10px; 
+}
+.qaContent {
+  line-height: 24px;
+  margin: 5px 0 24px 0;
+}
+
+#contactArea {
+  background-color: #eceff5;
+  height: 912px;
+}
+
+.contactType {
+  text-align: center;    /* 中央寄せにする */
+  margin-bottom: 24px;   
+}
+
+.contactType label {
+  margin: 0 20px;        
+}
+
+form {
+  width: 351px;
+  margin: 0 auto;
+
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  background-color: #ffffff;  
+  padding: 4px 8px;           
+  width: 100%;            
+  font-size: 16px; 
+}
+
+
+/* テキストエリア（複数行） */
+textarea {
+  height: 120px;          
+  resize: vertical;        
+}
+
+
+.formTitle {
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.required {
+  color: white;
+  background-color: #B71B26;
+  font-size: 0.8em;
+  padding: 2px 13px;
+  border-radius: 25px;
+}
+
+.postalArea {
+  display: flex;            
+  align-items: center;      
+  justify-content: flex-start; 
+  margin-bottom: 8px;
+}
+
+.postalMark {
+  font-weight: bold;         
+}
+
+.postalInput {
+  width: 125px !important;            
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.formSet {
+  margin-bottom: 24px;
+}
+
+.ConfirmButtun {
+  color: #ffffff;
+  background-color: #333333;
+  font-family: Noto Serif JP;
+  text-align: center;
+  padding: 16px;
+  width: 200px;
+  margin: 24px auto 12px;
+}
+
+.ConfirmButtun:hover {
+  background-color: #223E69;
+}
+
+.toTop {
+  background-color: #333333;
+  padding: 12px 8px;
+  margin: 80px 12px 0 312px; 
+  position: relative;     
+  display: block;
+  max-width: 100%;        
+}
+
+.toTop:hover {
+  background-color: #223E69;
+
+}
+
+input:focus,
+textarea:focus {
+  border: 2px solid #223E69;
+  box-shadow: 0 0 4px #223E69;
+}
+
+
+footer {
+  font-family: Noto Serif JP;
+  background-color: #333333;
+  color: #ffffff;
+  width: 100%;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Noto Sans Thai UI;
+  font-size: 12px;
+}
+
+.pcMenu {
+  display: none;
+}
+
+
+@media screen and (min-width: 768px) {
+            .logo {
+              width: 300px;
+            }
+
+            .gMenu,
+            .gMenu .menu-icon,
+            .gMenu .menu-btn {
+              display: none;
+            }
+
+           /* header を横並びに */
+          header {
+              display: flex;
+              justify-content: space-between; 
+              align-items: center;           
+              padding: 10px 40px;
+              flex-wrap: wrap;                
+            }
+
+            /* PCメニュー表示 */
+            .pcMenu {
+              display: block;
+              margin-left: auto;
+            }
+
+            .pcMenu ul li a:hover {
+              color: #333333;          
+              border-bottom: 2px solid #B71B26;
+            }
+
+              .pcMenu ul {
+                display: flex;
+                gap: 30px;                      
+                margin: 0;
+                padding: 0;
+              }
+
+              .pcMenu ul li {
+                list-style: none;
+              }
+
+              .pcMenu ul li a {
+                text-decoration: none;
+                color: #333333;
+                font-family: 'Noto Serif JP','游明朝',serif;
+                font-size: 16px;
+              }
+
+              /* hero画像は横幅いっぱい */
+              .heroPc {
+                display: block;
+                width: 100%;
+                height: auto;
+                
+              }
+
+              .heroSp {
+                display: none;
+              }
+              .title {
+                letter-spacing: 0.2em;
+                font-size: 42px;
+              }
+              .subTitle {
+                margin: 16px auto 24px;
+                font-size: 16px;
+              }
+              #conceptArea {
+                margin-bottom:160px;
+              }
+              #conceptArea .description {
+                max-width: 1020px;
+                margin: auto;
+              }
+              .serviceWrap {
+                display: flex;      /* 横並び */
+                justify-content: center;
+              }
+
+              .sarviceImg {
+                width: 200px;
+                height: 210px;
+                margin-right: 60px;
+              }
+              .serviceBox .description {
+                width: 300px;
+                height: 48px;
+                margin-right: 60px;
+              }
+              
+              
+              .triangle {
+                display: none;
+              }
+
+
+              .flowWrap {
+                display: flex;
+                justify-content: center;
+              }
+
+              .flowList {
+                writing-mode: vertical-rl; 
+                font-size: 28px;  
+                display: flex;
+                align-items: center;   
+                justify-content: center;
+                border-radius: 40px;
+                width: 60px;                  
+                height: 280px;               
+                text-align: center;
+                padding: auto ;
+                margin: auto 30px;
+              }
+              .trianglePc {
+                display: block;       
+                width: 30px;      
+                height: 60px;
+                margin: auto 20px;   
+              }
+
+                #anserArea {
+                  max-width: 1020px;  
+                  width: 100%;        
+                  margin: 0 auto;      
+                  padding: 160px 20px; 
+                }
+
+                #contactArea {
+                  background-color: #d8e3f0;
+                  height: 1366px;
+                  width: 100%;
+                }
+                #contactWrap {
+                  background-color: #eceff5;
+                  height: 1020px;
+                  width: 1000px;
+                  margin: auto;
+                }
+
+
+              #contactWrap form {
+                width: 100%;
+
+
+                padding: 46px 0;
+              }
+
+              .formSet {
+                    display: flex;
+                    align-items: center;
+                    align-items: flex-start;
+                    flex-wrap: nowrap;   /* 折り返さない */
+                    margin-bottom: 24px;
+                }
+
+              input[name="userName"],
+              input[name="furigana"],
+              input[name="phoneNumber"] {
+                width: 332px;      
+                height: 52px;
+              }
+
+              input[name="postalCode"] {
+                width: 222px;
+                height: 52px;
+              }
+
+              .formSet.addressSet {
+                display: flex;
+                flex-wrap: wrap;    
+              }
+
+              .formSet.addressSet .formTitle,
+              .formSet.addressSet .postalArea {
+                display: flex;
+                align-items: center;
+                margin-right: 8px;
+                margin-bottom: 0;
+              }
+
+              .formSet.addressSet input[name="address"] {
+                width: 664px;
+                height: 52px;
+                margin-left: 262px; 
+                margin-top: 12px;  
+              }
+
+              input[name="address"],
+              input[name="email"],
+              input[name="email_confirm"] {
+                width: 664px;
+                height: 52px;
+              }
+
+
+              textarea {
+                width: 664px;
+                height: 208px;
+                margin-left: 80px;
+              }
+
+            
+            
+              .required {
+                margin: 0 14px 0 8px;
+              }
+
+              .requiredSet {
+                margin-left: 64px;
+              }
+              .nameSet {
+                margin-left: 144px;
+              }
+              .kanaSet {
+                margin-left: 128px;
+              }
+              .telSet {
+                margin-left: 128px;
+              }
+
+              .mailSet {
+                margin-left: 72px;
+              }
+              .mailCheckSet {
+                margin-left: 10px;
+              }
+              .messSet {
+                margin-left: 50px;
+              }
+            
+            
+
+            .addressSet .formTitle {
+              margin-left: 162px;
+              display: inline-block;
+            }
+
+            .addressSet input[name="address"] {
+              margin-left: 300px;
+              display: block;
+            }
+            .ConfirmButtun {
+              margin-top: 48px;
+            }
+            .ConfirmButtun:hover {
+              background-color: #223E69;
+              transform: scale(1.1);
+              transition: transform 0.3s ease-out;  
+            }
+            .toTop {
+            margin-left: 1282px; 
+            }
+            footer {
+              width: 100%;
+            }
+
+
+}
+
